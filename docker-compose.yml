@@ -86,7 +86,7 @@ services:
   spark-master:
     container_name: spark-master
     build:
-      context: ./docker/spark        # FIX: plain apache/spark has NO Python; this adds PySpark + pymysql
+      context: ./Docker/spark        # FIX: plain apache/spark has NO Python; this adds PySpark + pymysql
     image: churn-spark:3.5.1
     restart: unless-stopped
     user: root                       # avoids permission errors on volumes and the ivy cache
@@ -99,7 +99,7 @@ services:
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
     volumes:
-      - ./docker/spark:/opt/spark-apps:ro                 # FIX: your Spark code is visible inside the container
+      - ./Docker/spark:/opt/spark-apps:ro                 # FIX: your Spark code is visible inside the container
       - spark_checkpoints:/opt/spark-checkpoints   # FIX: checkpoints survive container restarts
       - spark_ivy:/tmp/.ivy2                       # caches the downloaded --packages jars
     depends_on:
@@ -113,7 +113,7 @@ services:
   spark-worker:
     container_name: spark-worker
     build:
-      context: ./docker/spark
+      context: ./Docker/spark
     image: churn-spark:3.5.1
     restart: unless-stopped
     user: root
@@ -124,7 +124,7 @@ services:
     ports:
       - "8081:8081"
     volumes:
-      - ./docker/spark:/opt/spark-apps:ro
+      - ./Docker/spark:/opt/spark-apps:ro
       - spark_checkpoints:/opt/spark-checkpoints
     depends_on:
       spark-master:
