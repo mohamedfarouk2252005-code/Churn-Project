@@ -3,3 +3,9 @@
 .env
 data/
 checkpoints/
+
+__pycache__/
+*.pyc
+.env
+data/
+checkpoints/
