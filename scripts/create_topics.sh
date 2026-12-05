@@ -21,6 +21,9 @@
 
 set -Eeuo pipefail
 
+# Prevent Git Bash from rewriting container paths such as /opt/kafka.
+export MSYS_NO_PATHCONV=1
+
 # ------------------------------------------------------------------------------
 # 1. Configuration
 # ------------------------------------------------------------------------------

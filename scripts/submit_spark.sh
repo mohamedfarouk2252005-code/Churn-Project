@@ -25,6 +25,10 @@
 
 set -Eeuo pipefail
 
+# Git Bash on Windows rewrites container paths such as /opt/spark into a
+# Windows path before Docker receives the command. Disable that conversion.
+export MSYS_NO_PATHCONV=1
+
 # ------------------------------------------------------------------------------
 # 1. Configuration
 # ------------------------------------------------------------------------------
