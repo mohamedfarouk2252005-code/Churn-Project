@@ -18,13 +18,13 @@
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
-  "id": 1,
+  "id": null,
   "links": [],
   "panels": [
     {
       "datasource": {
         "type": "mysql",
-        "uid": "bg6k5xf0ww7wgb"
+        "uid": "ag6letqrbgtfkb"
       },
       "fieldConfig": {
         "defaults": {
@@ -79,7 +79,7 @@
           "dataset": "churn_db",
           "datasource": {
             "type": "mysql",
-            "uid": "bg6k5xf0ww7wgb"
+            "uid": "ag6letqrbgtfkb"
           },
           "editorMode": "code",
           "format": "table",
@@ -111,7 +111,7 @@
     {
       "datasource": {
         "type": "mysql",
-        "uid": "bg6k5xf0ww7wgb"
+        "uid": "ag6letqrbgtfkb"
       },
       "fieldConfig": {
         "defaults": {
@@ -164,7 +164,7 @@
           "dataset": "churn_db",
           "datasource": {
             "type": "mysql",
-            "uid": "bg6k5xf0ww7wgb"
+            "uid": "ag6letqrbgtfkb"
           },
           "editorMode": "code",
           "format": "table",
@@ -196,7 +196,7 @@
     {
       "datasource": {
         "type": "mysql",
-        "uid": "bg6k5xf0ww7wgb"
+        "uid": "ag6letqrbgtfkb"
       },
       "fieldConfig": {
         "defaults": {
@@ -246,7 +246,7 @@
           "dataset": "churn_db",
           "datasource": {
             "type": "mysql",
-            "uid": "bg6k5xf0ww7wgb"
+            "uid": "ag6letqrbgtfkb"
           },
           "editorMode": "code",
           "format": "table",
@@ -278,7 +278,7 @@
     {
       "datasource": {
         "type": "mysql",
-        "uid": "bg6k5xf0ww7wgb"
+        "uid": "ag6letqrbgtfkb"
       },
       "fieldConfig": {
         "defaults": {
@@ -337,7 +337,7 @@
           "dataset": "churn_db",
           "datasource": {
             "type": "mysql",
-            "uid": "bg6k5xf0ww7wgb"
+            "uid": "ag6letqrbgtfkb"
           },
           "editorMode": "code",
           "format": "table",
@@ -369,7 +369,7 @@
     {
       "datasource": {
         "type": "mysql",
-        "uid": "bg6k5xf0ww7wgb"
+        "uid": "ag6letqrbgtfkb"
       },
       "fieldConfig": {
         "defaults": {
@@ -479,7 +479,7 @@
           "dataset": "churn_db",
           "datasource": {
             "type": "mysql",
-            "uid": "bg6k5xf0ww7wgb"
+            "uid": "ag6letqrbgtfkb"
           },
           "editorMode": "code",
           "format": "table",
@@ -511,7 +511,7 @@
     {
       "datasource": {
         "type": "mysql",
-        "uid": "bg6k5xf0ww7wgb"
+        "uid": "ag6letqrbgtfkb"
       },
       "fieldConfig": {
         "defaults": {
@@ -621,7 +621,7 @@
           "dataset": "churn_db",
           "datasource": {
             "type": "mysql",
-            "uid": "bg6k5xf0ww7wgb"
+            "uid": "ag6letqrbgtfkb"
           },
           "editorMode": "code",
           "format": "table",
@@ -653,7 +653,7 @@
     {
       "datasource": {
         "type": "mysql",
-        "uid": "bg6k5xf0ww7wgb"
+        "uid": "ag6letqrbgtfkb"
       },
       "fieldConfig": {
         "defaults": {
@@ -763,7 +763,7 @@
           "dataset": "churn_db",
           "datasource": {
             "type": "mysql",
-            "uid": "bg6k5xf0ww7wgb"
+            "uid": "ag6letqrbgtfkb"
           },
           "editorMode": "code",
           "format": "table",
@@ -795,7 +795,7 @@
     {
       "datasource": {
         "type": "mysql",
-        "uid": "bg6k5xf0ww7wgb"
+        "uid": "ag6letqrbgtfkb"
       },
       "fieldConfig": {
         "defaults": {
@@ -936,7 +936,7 @@
           "dataset": "churn_db",
           "datasource": {
             "type": "mysql",
-            "uid": "bg6k5xf0ww7wgb"
+            "uid": "ag6letqrbgtfkb"
           },
           "editorMode": "code",
           "format": "table",
@@ -968,7 +968,7 @@
     {
       "datasource": {
         "type": "mysql",
-        "uid": "bg6k5xf0ww7wgb"
+        "uid": "ag6letqrbgtfkb"
       },
       "fieldConfig": {
         "defaults": {
@@ -1041,7 +1041,7 @@
           "dataset": "churn_db",
           "datasource": {
             "type": "mysql",
-            "uid": "bg6k5xf0ww7wgb"
+            "uid": "ag6letqrbgtfkb"
           },
           "editorMode": "code",
           "format": "table",

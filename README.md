@@ -10,6 +10,18 @@ The pipeline uses **Python, Apache Kafka, Apache NiFi, Apache Spark Structured S
 
 > **Scope clarification:** This is near-real-time processing of replayed historical customer snapshots, not a connection to a live telecom event source. The source file has one row per customer and no event timestamp. The producer adds an ingestion timestamp when it publishes each row. The project demonstrates streaming ingestion and processing, but it does not demonstrate a customer's state evolving through a sequence of real historical snapshots.
 
+## 🚀 Run the Project
+
+The management console is interactive and **does not start services just by opening it**.
+
+- Windows / VS Code: press **Ctrl+Shift+B** or run `.\manage.bat` in PowerShell.
+- Git Bash: run `bash ./manage.sh`.
+- macOS / Linux: run `bash ./manage.sh`.
+
+Choose a component from the menu to start it. For example, **Spark -> Start Spark Master & Worker** starts Spark and its required Kafka/MySQL dependencies only. `spark submit` can start those dependencies automatically if they are not already running. Grafana's MySQL datasource and dashboard are provisioned automatically from the project files.
+
+See [`docs/QUICK_START.md`](docs/QUICK_START.md) for setup and commands.
+
 ![Architecture diagram](docs/architecture_diagram.png)
 
 ```text
@@ -91,7 +103,7 @@ The measured analysis is provided in [`docs/dataset_profile.md`](docs/dataset_pr
 - **Evaluation isolation:** The six evaluation-only fields are not allowed in feature derivation or risk scoring. `calls_*` and `sms_*` are also excluded from the score. A test must verify that scoring code does not read the forbidden fields.
 - **Latest received record wins:** MySQL updates a customer's stored row only when the incoming `event_timestamp` is newer. Because the source contains one snapshot per customer, this primarily handles exact duplicate records and does not represent a sequence of real customer-state changes.
 - **Current-state analytics:** Summary tables and views are based on `customers_current_state`, not by aggregating every stream message. This prevents replayed duplicate rows from inflating customer counts.
-- **Scoring source of truth:** Points, risk-level thresholds and the `risk_reasons` format belong in [`docs/scoring_rules.md`](docs/scoring_rules.md). `spark/transformations/risk_scoring.py` must match it exactly.
+- **Scoring source of truth:** Points, risk-level thresholds and the `risk_reasons` format belong in [`docs/scoring_rules.md`](docs/scoring_rules.md). `Docker/spark/transformations/risk_scoring.py` must match it exactly.
 - **Expected-count verification:** `scripts/verify_pipeline.py` is intended to check the expected counts below after a full replay.
 - **Team workflow:** Each module is developed on its own Git branch and submitted through a pull request. Each stage is reviewed by a teammate and checked by the team leader for contract compliance before merging into `main`.
 
@@ -158,11 +170,11 @@ NiFi consumes `churn.raw` and processes each message in this order:
 
 NiFi does not enrich records. All derived fields and the risk score are created in Spark. Processor order and routing are documented in [`docs/nifi_rules.md`](docs/nifi_rules.md).
 
-### 4. Apache Spark Structured Streaming (`spark/`)
+### 4. Apache Spark Structured Streaming (`Docker/spark/`)
 
 Spark reads `churn.clean` from the earliest available offset, parses records with an explicit schema, uses checkpointing for fault tolerance and recovery, and writes to MySQL through `foreachBatch`. Customer state is maintained in MySQL. The current design does not use event-time windows, so watermarks are not required for these operations.
 
-Each micro-batch follows these steps (database writing is implemented in `spark/utils/db_upsert.py`):
+Each micro-batch follows these steps (database writing is implemented in `Docker/spark/utils/db_upsert.py`):
 
 1. **Dedupe:** keep the record with the newest `event_timestamp` for each `customer_id` within the micro-batch.
 2. **Derive fields:** calculate `age_group` (`unknown` when age is null), `tenure_group`, and five behaviour trends. For each pair, the trend is the last-month value divided by the average of the two months before it: `x_1m / ((x_3m - x_1m) / 2)`. The result is `null` when the denominator is zero.

@@ -175,8 +175,14 @@ services:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:?Copy .env.example to .env first}
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?Copy .env.example to .env first}
       GF_USERS_ALLOW_SIGN_UP: 'false'
+      # Used by the provisioned Churn MySQL datasource.
+      DB_NAME: ${DB_NAME:?Copy .env.example to .env first}
+      DB_USER: ${DB_USER:?Copy .env.example to .env first}
+      DB_PASSWORD: ${DB_PASSWORD:?Copy .env.example to .env first}
     volumes:
       - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./dashboard/provisioned:/var/lib/grafana/dashboards:ro
     depends_on:
       db:
         condition: service_healthy

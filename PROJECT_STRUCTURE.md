@@ -10,6 +10,8 @@ This document defines the folder layout, module responsibilities and branch rule
 
 ---
 
+> **Current runtime-source note (December 2026):** The active Spark application used by `docker-compose.yml` and `scripts/submit_spark.sh` is `Docker/spark/`, mounted at `/opt/spark-apps`. The top-level `spark/` directory is a legacy/reference copy and is not mounted or submitted by the current Docker setup. Make runtime Spark changes in `Docker/spark/` unless the team deliberately changes the Compose mount and submission path. The operational setup guide is [`docs/QUICK_START.md`](docs/QUICK_START.md).
+
 ## 🌳 Complete Directory Tree
 
 ```text

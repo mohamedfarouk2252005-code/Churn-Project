@@ -1,14 +1,30 @@
-﻿# Grafana Churn Analytics Dashboard
+# Grafana Churn Analytics Dashboard
 
-Real-time BI dashboard built on the MySQL views and aggregate tables populated by Spark Structured Streaming (`churn_db`).
+The dashboard and its MySQL data source are provisioned automatically by Docker Compose.
+No manual data-source creation, UID editing, or JSON import is required on a new installation.
 
-## Files
-- `dashboard_export.json`: Full Grafana dashboard export (9 panels across KPIs, risk distribution, contract & support impact, and top at-risk customers).
-- `queries.sql`: Exact SQL queries backing each panel.
-- `screenshots/`: Visual snapshots of the live dashboard.
+## Automatic setup
 
-## How to Open & Import
-1. Ensure `db` (MySQL) and `grafana` containers are running (`docker compose up -d db grafana`).
-2. Open Grafana at `http://localhost:3000` and log in using `GRAFANA_USER` / `GRAFANA_PASSWORD` from `.env`.
-3. Ensure the MySQL data source (`Churn MySQL`) is connected to `db:3306` (`churn_db`).
-4. Go to **Dashboards -> New -> Import**, upload `dashboard_export.json`, select the `Churn MySQL` data source, and click **Import**.
+1. Create `.env` from `.env.example` in the project root and set local credentials.
+2. Start Grafana and MySQL:
+   - `bash ./manage.sh monitoring start`, or
+   - choose **Grafana & Monitoring -> Start Grafana + MySQL** in the management menu.
+3. Open `http://localhost:3000` and sign in with `GRAFANA_USER` / `GRAFANA_PASSWORD` from `.env`.
+4. Open **Dashboards -> Churn Analytics -> Real-Time Customer Churn Analytics**.
+
+Provisioning files:
+- `../grafana/provisioning/datasources/churn-mysql.yml` defines the `Churn MySQL` datasource with a fixed project UID.
+- `../grafana/provisioning/dashboards/dashboards.yml` registers the dashboard provider.
+- `provisioned/churn-analytics.json` is the JSON file mounted into Grafana.
+
+The datasource uses the Docker-network address `db:3306`, database/user/password from `.env`, and a fixed UID shared across installations. This makes the dashboard portable between team members' computers.
+
+## Manual import fallback
+
+If provisioning is unavailable, use **Dashboards -> New -> Import** and upload `dashboard_export.json`. Select `Churn MySQL` if Grafana asks for a datasource.
+
+## Dashboard contents
+
+Nine panels cover total customers, at-risk customers, revenue at risk, churn rate, risk distribution, churned vs. retained customers, contract analysis, support-call risk distribution, and the top 25 at-risk customers.
+
+The dashboard needs the analytical views/tables created by the SQL initialization and populated by the Spark streaming job. A running Grafana container alone does not mean the pipeline has produced data.
