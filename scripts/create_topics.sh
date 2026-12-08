@@ -138,11 +138,12 @@ create_topic() {
     log "Configuring retention for $topic_name..."
 
     docker compose exec -T "$KAFKA_SERVICE" \
-        "$KAFKA_TOPICS_COMMAND" \
-        --bootstrap-server "$KAFKA_BOOTSTRAP_SERVER" \
-        --alter \
-        --topic "$topic_name" \
-        --config "retention.ms=$retention"
+    /opt/kafka/bin/kafka-configs.sh \
+    --bootstrap-server "$KAFKA_BOOTSTRAP_SERVER" \
+    --entity-type topics \
+    --entity-name "$topic_name" \
+    --alter \
+    --add-config "retention.ms=$retention"
 
     success "Topic $topic_name is configured."
 }
@@ -169,7 +170,7 @@ verify_topic() {
 
     echo "$description"
 
-    if ! grep -q "PartitionCount:$PARTITIONS" <<< "$description"; then
+    if ! grep -Eq "PartitionCount:[[:space:]]*${PARTITIONS}([[:space:]]|$)" <<< "$description"; then
         error "$topic_name does not have $PARTITIONS partitions."
         return 1
     fi
